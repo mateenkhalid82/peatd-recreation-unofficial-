@@ -69,7 +69,7 @@ function label(key, logo, badge) {
   const f = FLAVOURS[key];
   return makeCanvas(1024, 1654, (g, w, h) => {
     g.fillStyle = f.bg; g.fillRect(0, 0, w, h);
-    const G = '"ITC Garamond"';
+    const G = '"ITC Garamond", "EB Garamond", serif';
     g.fillStyle = '#161616';
     g.save(); g.transform(1, 0, -.18, 1, 34, 0); g.font = `50px ${G}`;
     ['Smoked with peat, not wood.', 'For a distinctively deeper,', 'richer taste, naturally.'].forEach((t, i) => g.fillText(t, 92, 190 + i * 54));
@@ -208,7 +208,7 @@ const puffTex = () => tex(makeCanvas(256, 256, (g, w) => {
 }));
 const clockTex = () => tex(makeCanvas(512, 512, g => {
   g.fillStyle = IVORY; g.beginPath(); g.arc(256, 256, 256, 0, 7); g.fill();
-  g.translate(256, 256); g.fillStyle = INK; g.font = '78px "ITC Garamond"'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.translate(256, 256); g.fillStyle = INK; g.font = '78px "ITC Garamond", "EB Garamond", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   for (let i = 1; i <= 12; i++) { const a = i / 12 * Math.PI * 2; g.fillText(i, Math.sin(a) * 194, -Math.cos(a) * 194 + 6); }
 }));
 
@@ -221,7 +221,7 @@ async function start() {
 
   const [logoSvg, badge] = await Promise.all([
     fetch('assets/img/peatd_logo.svg').then(r => r.text()), loadImg('assets/img/great-taste-badge.webp'),
-    document.fonts.load('80px "ITC Garamond"'),
+    document.fonts.load('80px "ITC Garamond"').catch(() => document.fonts.load('80px "EB Garamond"')).catch(() => {}) /* a missing font must not stop the 3D */,
   ]);
   const logo = await loadImg('data:image/svg+xml,' + encodeURIComponent(logoSvg.replaceAll('#191E1E', YELLOW)));
 

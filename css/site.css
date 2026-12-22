@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .no-3d .cap{padding:24px;background:rgb(27 30 30/.75);color:var(--ivory)}
 .cap{position:absolute;left:var(--pad);bottom:48px;width:min(560px,44vw);color:var(--ivory);opacity:0;visibility:hidden}
 .cap.is-on{visibility:visible;opacity:1}
-.cap h1{font:var(--h1)/var(--h1l) var(--g);margin-bottom:17px}
+.cap h1{font:var(--h1)/var(--h1l) var(--g);margin-bottom:30px}
 .cap h2{font:clamp(56px,7.2vw,112px)/.88 var(--g);margin-bottom:22px;text-wrap:balance}
 .cap p{font:30px/1.15 var(--g);max-width:24em}
 .cap--hero p{font:18px/1.4 var(--s)}
