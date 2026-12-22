@@ -1,0 +1,183 @@
+@font-face{font-family:"ITC Garamond";src:url(../assets/fonts/ITCGaramondStdLightNarrow.woff) format("woff");font-display:swap}
+:root{--ink:#1b1e1e;--ivory:#f4eddb;--yellow:#f3e900;--grey:#818585;--g:"ITC Garamond","EB Garamond",serif;--s:"Source Sans Pro",sans-serif;--b:"DM Sans",sans-serif;--pad:50px;--h1:136px;--h1l:108px;--x:120px;--xl:96px;--l:80px;--ll:74px;--m:50px;--ml:50px;--t:32px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.4 var(--s);color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2,h3,p,ul,blockquote{margin:0;padding:0;font-weight:400}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.3}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+#MainContent:focus{outline:0;box-shadow:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:30;padding:10px 18px;background:var(--ink);color:#fff}
+.skip:focus{top:8px}.skip--story:focus{top:110px}
+.g120{font:var(--x)/var(--xl) var(--g)}.g80{font:var(--l)/var(--ll) var(--g)}.g50{font:var(--m)/var(--ml) var(--g)}.g35{font:35px/34px var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:47px;min-width:224px;padding:10px 40px;border-radius:300px;background:var(--ink);color:#fff;font:18px/1.375 var(--b);letter-spacing:.45px;transition:background .2s,color .2s}
+.btn:hover{background:var(--yellow);color:var(--ink)}
+.btn--light{background:#fff;color:var(--ink)}
+
+.ticker{overflow:hidden;background:#fff}
+.ticker__run{display:flex;width:max-content;animation:run 60s linear infinite}
+.ticker span{padding:0 10px;white-space:nowrap}
+.ticker--bar{height:36px;background:var(--yellow);font-size:14px;line-height:36px}
+.ticker--big{padding:20px 0;font:60px/74px var(--g)}
+.ticker:hover .ticker__run{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+
+.header{position:absolute;z-index:10;left:0;right:0;top:36px;height:92px;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.header__nav ul{display:flex}
+.header__nav a{display:block;padding:15px 15px;line-height:19px;position:relative}
+.header__nav a::after{content:"";position:absolute;left:15px;right:15px;bottom:12px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.header__nav a:hover::after{transform:scaleX(1)}
+.header__icons{justify-self:end;display:flex;margin-right:-11px}
+.header__icons a{padding:11px}
+.burger{display:none;padding:11px;margin-left:-11px;justify-self:start}
+.menu{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:16px 15px;background:var(--ink);color:var(--ivory)}
+.menu__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.menu__close{padding:8px}
+.menu li a{display:block;padding:9px 0;font:28px/32px var(--g)}
+.menu :focus-visible{outline-color:var(--ivory);box-shadow:none}
+
+.story{height:950vh;height:950lvh;position:relative}
+.story__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#9cc3dc}
+.story__canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.story__stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 58% 60% at 8% 100%,rgb(20 18 12/.72) 25%,transparent);opacity:var(--shade,1);pointer-events:none}
+.cap,.tags{z-index:1}
+.no-3d .story__stage{background:#1b1e1e url(../assets/img/peatd_pouch_hero_variety_16-9-darken.jpg) center/cover}
+.no-3d .story__canvas,.no-3d .tags{display:none}
+.no-3d .cap{padding:24px;background:rgb(27 30 30/.75);color:var(--ivory)}
+.cap{position:absolute;left:var(--pad);bottom:48px;width:min(560px,44vw);color:var(--ivory);opacity:0;visibility:hidden}
+.cap.is-on{visibility:visible;opacity:1}
+.cap h1{font:var(--h1)/var(--h1l) var(--g);margin-bottom:17px}
+.cap h2{font:clamp(56px,7.2vw,112px)/.88 var(--g);margin-bottom:22px;text-wrap:balance}
+.cap p{font:30px/1.15 var(--g);max-width:24em}
+.cap--hero p{font:18px/1.4 var(--s)}
+.cap .btn{margin-top:25px;min-width:279px}
+.cap--dark{color:var(--ink)}
+.cap--wide{width:min(900px,80vw)}
+.cap .hour{margin-top:26px;font-size:44px}
+.hour b{display:inline-block;min-width:1.05em;font-weight:400;color:var(--yellow);text-align:center}
+.tags{position:absolute;inset:0;pointer-events:none;color:var(--ivory)}
+.tags li{position:absolute;left:0;top:0;font:30px/1 var(--g);white-space:nowrap;opacity:0;will-change:transform}
+
+.intro{padding:120px 0 80px}
+.intro__in{width:80vw;margin:auto;padding:0 max(44px,3.3vw);display:grid;grid-template-columns:1fr 1fr;gap:max(44px,3.3vw)}
+.intro__big h2{font:var(--l)/90px var(--g)}
+.intro__txt p{font:var(--t)/1.19 var(--g);margin-bottom:16px}
+.intro__txt h3{font:var(--m)/var(--ml) var(--g);margin-bottom:16px}
+.press{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 39px 100px}
+.press img{width:100%;height:auto}
+
+.rail{position:relative}
+.rail__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);padding:10px var(--pad) 100px;scrollbar-width:none;scroll-behavior:smooth}
+.rail__track::-webkit-scrollbar{display:none}
+.rail__track>li{flex:none;scroll-snap-align:start}
+.arrow{position:absolute;top:230px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 6px rgb(27 30 30/.18)}
+.arrow svg{width:18px}.arrow--prev{left:10px}.arrow--next{right:10px}
+.arrow:disabled{visibility:hidden}
+.products{gap:32px}
+.product{width:calc((100vw - 2*var(--pad))/3.42)}
+.product__media{position:relative;overflow:hidden}
+.product__media img{width:100%;height:auto;aspect-ratio:371/482;object-fit:cover;transition:transform .5s}
+.product:hover img{transform:scale(1.04)}
+.product__media .btn{position:absolute;left:50%;bottom:24px;translate:-50% 0;min-width:0;width:65%;padding:10px}
+.product__info{display:block;padding-top:16px;font-size:20px;line-height:28px;color:#000}
+.product__info .g35{margin-bottom:8px}
+
+.smoke-head{text-align:center;padding:100px var(--pad) 16px}
+.smoke-head p{margin-top:16px}
+.reviews{gap:32px;padding-top:80px;align-items:flex-start}
+.rail--reviews .arrow{top:460px}
+.review{width:calc((100vw - 2*var(--pad) - 60px)/4.2)}
+.review blockquote{position:relative;padding:33px 40px 36px;border-radius:50px;background:var(--yellow);font:25.6px/1.24 "EB Garamond",serif}
+.review blockquote::before,.review blockquote::after{position:absolute;font:120px/1 "EB Garamond",serif}
+.review blockquote::before{content:"“";left:-2px;top:-34px}
+.review blockquote::after{content:"”";right:0;bottom:-82px}
+.review__who{margin-top:20px}
+.review__src{font:14px/1.6 "EB Garamond",serif;letter-spacing:2px;text-transform:uppercase}
+
+.why{background:var(--ivory);padding:132px 0 149px}
+.why__in{width:80vw;margin:auto;padding:0 50px;display:grid;grid-template-columns:1fr 1fr;gap:90px 32px}
+.why h2{margin-bottom:10px;max-width:510px}
+.why p{font-size:14px;line-height:21px;margin-bottom:10px}
+.why b{font-weight:600}
+.why .btn{margin-top:10px;min-width:227px}
+.why__icons{display:contents}
+.why__icons li{display:flex;gap:20px;align-items:center;align-self:start;min-height:52px}
+.why__icons img{width:60px;height:52px;flex:none;object-fit:contain}
+.why__icons p{font-size:16px;line-height:24px;margin:0}
+
+.cards__row{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:0 var(--pad) 100px}
+.frame{display:block;position:relative;overflow:hidden;margin-bottom:20px}
+.frame img{width:100%;height:auto;aspect-ratio:420/546;object-fit:cover;transition:transform .5s}
+.zoom{display:block}.zoom:hover img{transform:scale(1.04)}
+.zoom .g35{display:block}
+.mins{position:absolute;left:16px;top:16px;padding:5px 14px;border-radius:99px;background:#fff;font-size:14px}
+.cards--recipes{text-align:center}
+.cards--recipes .cards__row{text-align:left;padding:32px var(--pad) 40px}
+.sake{background:var(--yellow);padding:112px 0 80px}
+.sake__in{width:80vw;margin:auto;display:grid;grid-template-columns:501fr 619fr;gap:32px;align-items:start}
+.sake img{width:100%;height:auto}
+.sake p{font:35px/40px var(--g);margin-top:20px}
+.sake .btn{margin-top:45px;min-width:244px}
+.gram{text-align:center;padding:116px var(--pad)}
+.gram .btn{margin-top:16px}
+.signup{text-align:center;padding:50px var(--pad) 48px}
+.signup p{margin-top:16px}
+.signup form{display:flex;justify-content:center;gap:12px;margin-top:44px}
+.signup input{width:286px;height:50px;padding:0 22px;border:1px solid #d5d5d5;border-radius:99px;font:16px var(--s)}
+.signup .btn{height:50px;min-width:230px;background:#000}
+.signup .btn:hover{background:var(--yellow)}
+
+.footer{background:var(--ink);color:var(--ivory);padding:95px var(--pad) 40px}
+.footer :focus-visible{outline-color:var(--ivory);box-shadow:none}
+.footer__cols{display:grid;grid-template-columns:repeat(5,1fr);gap:32px;margin:110px 0 130px}
+.footer h2{font:30px/40px "EB Garamond",serif;margin-bottom:26px}
+.footer__cols li{margin-bottom:9px;line-height:22px}
+.footer a:hover{text-decoration:underline}
+.footer__small{display:flex;flex-wrap:wrap;gap:8px 18px;color:#959a9a;font-size:14px}
+.shopnow{position:fixed;z-index:9;right:40px;bottom:40px;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--yellow);font:30px/29px var(--g);transition:scale .25s}
+.shopnow:hover{scale:1.06}
+
+@media(max-width:1100px){:root{--h1:110px;--h1l:90px}.intro__in,.why__in,.sake__in{width:auto}.header__nav a{padding-inline:11px}.review blockquote{padding:24px;border-radius:24px;font-size:19.2px}}
+@media(max-width:1000px){
+:root{--pad:30px;--h1:80px;--h1l:64px;--x:80px;--xl:64px;--l:50px;--ll:46px;--ml:42px;--t:25.6px}
+.header__nav a{padding-inline:9px}.header__nav a::after{left:9px;right:9px}
+.intro__big h2{line-height:62px}.intro__in{gap:32px}.sake p{font-size:25.6px;line-height:30px}
+.product{width:calc((100vw - 60px)/2.54)}.review{width:calc((100vw - 60px)/2.1)}
+.ticker--big{padding:12px 0;font-size:40px;line-height:57px}
+.why{padding:60px 0}.cards--recipes .g50{font-size:42px;line-height:42px}
+.footer__cols{grid-template-columns:1fr 1fr}.footer h2{font-size:18px;line-height:18px}
+.shopnow{display:none}
+}
+@media(max-width:767px){
+.story__stage::after{background:linear-gradient(transparent 45%,rgb(20 18 12/.7) 75%)}
+:root{--pad:16px;--m:42px}.intro__in,.why__in,.sake__in{margin:0 36px}
+.header{height:72px}.header__nav{display:none}.burger{display:block}
+.cap{width:auto;right:16px;bottom:28px}
+.cap h2{font-size:clamp(46px,14vw,60px);margin-bottom:12px}
+.cap p{font-size:23px;max-width:none}.cap--hero p{font-size:16px}
+.cap .btn{margin-top:20px;min-width:179px;padding-inline:20px}
+.cap--wide{width:auto}.cap .hour{font-size:34px;margin-top:12px}
+.tags li{font-size:22px}
+.intro{padding:60px 0}.intro__in{padding:0;grid-template-columns:1fr;gap:16px}.press{grid-template-columns:1fr;padding:0 21px 60px}
+.ticker--big{line-height:48px}
+.rail__track{padding-bottom:60px}.products{gap:16px}.product{width:324px;max-width:84vw}.arrow{display:none}
+.product__media{overflow:visible;padding-bottom:0}.product__media img{aspect-ratio:324/421}.product:hover img{transform:none}
+.product__media .btn{border:1px solid var(--ink)}
+.smoke-head{padding-top:60px}
+.reviews{gap:16px;padding-top:50px}.review{width:324px;max-width:84vw}.review blockquote{padding:28px 24px;border-radius:36px;font-size:19.2px}
+.why__in,.sake__in{grid-template-columns:1fr;padding:0}.why__in{gap:36px}.why .btn,.sake .btn{min-width:0}
+.why__icons p{font-size:14px;line-height:21px}
+.cards__row{grid-template-columns:1fr;gap:16px;padding-bottom:60px}
+.cards__row--swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px}.cards__row--swipe li{flex:0 0 324px;scroll-snap-align:start}
+.cards--recipes .cards__row{gap:40px;padding:19px 16px 30px}
+.sake{padding:60px 0 75px}.sake p{margin-top:14px}.sake .btn{margin-top:26px}
+.gram{padding:76px 16px}.btn{min-width:0;padding-inline:24px}
+.signup{padding-top:32px}.signup form{flex-direction:column;margin-top:32px}.signup input,.signup .btn{width:100%}
+.footer{padding-top:61px}.footer__cols{grid-template-columns:1fr;gap:22px;margin:34px 0 60px}.footer h2{margin-bottom:22px}.footer__cols li{font-size:14px;margin-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){html,.rail__track{scroll-behavior:auto}.ticker__run{animation:none}*{transition:none!important}}

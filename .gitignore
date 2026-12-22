@@ -1,0 +1,3 @@
+node_modules/
+# commercial font, licence not confirmed for public sharing
+assets/fonts/*.woff
